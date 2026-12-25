@@ -1,0 +1,238 @@
+/* Arc's command bar: clicking the URL opens a light panel in the middle of the window
+   with the full address selected, the site icon on the left, an info button on the
+   right, a hairline, then suggestion rows. Measured from an Arc screenshot
+   (2026-12-19), in points. Zen draws this panel itself ("Always floating" URL bar,
+   pref zen.urlbar.behavior = float); this file only restyles it. */
+
+#urlbar[open][zen-floating-urlbar="true"] {
+  --arc-cmd-bg: #f2f2f2;
+  --arc-cmd-accent: var(--zen-primary-color);
+  --arc-cmd-inset: 9.5px;        /* rows and hairline, from the panel edge */
+  --arc-cmd-icon-x: 23px;        /* left edge of the 16pt icons, from the panel edge */
+  --arc-cmd-text-x: 52px;        /* where the URL and row titles start */
+
+  width: min(765px, 90vw) !important;
+  min-width: 0 !important;
+  --urlbar-container-height: 63.5px !important;
+  --urlbar-margin-inline: 0px !important;
+  font-size: 17px !important;
+  color: #1d1d1f !important;
+
+  & .urlbar-background {
+    /* Arc's panel picks up the page behind it: 222 over YouTube's #0f0f0f, 242 over white.
+       Zen can't blur here, so tint with the page colour the toolbar already uses. */
+    background: color-mix(in srgb, #f5f5f5 90%, var(--arc-toolbar-bg, #f5f5f5)) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.12), 0 18px 50px rgba(0, 0, 0, 0.22) !important;
+    opacity: 1 !important;
+  }
+
+  /* Input row: site icon, full URL, info button. */
+  & .urlbar-input-container {
+    padding-inline: var(--arc-cmd-icon-x) 21px !important;
+    gap: 0 !important;
+  }
+  & #identity-box {
+    order: -2;
+    align-self: center !important;
+    align-items: center !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: calc(var(--arc-cmd-text-x) - var(--arc-cmd-icon-x)) !important;
+    justify-content: flex-start !important;
+  }
+  & #identity-icon-box {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: none !important;
+    width: 16px !important;
+    height: 16px !important;
+    min-width: 0 !important;
+  }
+  & #identity-icon {
+    list-style-image: var(--arc-site-icon, url("chrome://global/skin/icons/search-glass.svg")) !important;
+    width: 16px !important;
+    height: 16px !important;
+    fill: #7e7e7e !important;
+    -moz-context-properties: fill;
+  }
+  & .urlbar-input {
+    font-weight: 600 !important;
+    color: #1d1d1f !important;
+  }
+  & .urlbar-input::selection {
+    background-color: color-mix(in srgb, color-mix(in srgb, var(--arc-cmd-accent) 62%, #8c8c8c) 75%, var(--arc-cmd-bg)) !important;
+    color: #1d1d1f !important;
+  }
+  /* Arc has no "Search <site> / Press Tab" hint and no copy-link button here. */
+  & #zen-site-search-hint,
+  & #zen-copy-url-button,
+  & #tracking-protection-icon-container {
+    display: none !important;
+  }
+
+  /* Info button on the right: white circle with a gray "i". */
+  & #arc-cmd-info {
+    display: flex !important;
+  }
+
+  /* Hairline under the input row, inset like the rows. */
+  & .urlbarView {
+    border-top: 1px solid #d9dada !important;
+    margin-inline: var(--arc-cmd-inset) !important;
+    width: calc(100% - 2 * var(--arc-cmd-inset)) !important;
+    padding-top: 6.5px !important;
+    padding-bottom: 14px !important;
+  }
+  & .urlbarView-body-inner,
+  & .urlbarView-results {
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+  }
+
+  /* Rows: 45pt tall on a 50pt pitch, 8pt corners. */
+  & .urlbarView-row {
+    min-height: 45px !important;
+    height: 45px !important;
+    align-items: center !important;
+    margin: 0 0 5px !important;
+    border: 0 !important;
+    box-sizing: border-box !important;
+    padding: 0 !important;
+    border-radius: 8px !important;
+    width: 100% !important;
+  }
+  & .urlbarView-row-inner {
+    min-height: 45px !important;
+    height: 45px !important;
+    margin: 0 !important;
+    align-items: center !important;
+    & > *, & .urlbarView-no-wrap > * {
+      margin-block: 0 !important;
+    }
+    padding-inline: calc(var(--arc-cmd-icon-x) - var(--arc-cmd-inset)) 12px !important;
+    padding-block: 0 !important;
+    border-radius: 8px !important;
+    background: none !important;
+  }
+  & .urlbarView-favicon {
+    width: 16px !important;
+    height: 16px !important;
+    margin-inline: 0 calc(var(--arc-cmd-text-x) - var(--arc-cmd-icon-x) - 16px) !important;
+    padding: 0 !important;
+  }
+  & .urlbarView-title {
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: #1d1d1f !important;
+  }
+  & .urlbarView-title-separator::before {
+    content: "\2014" !important;   /* em dash: "GitHub — github.com" */
+    font-size: 14px !important;
+    color: #a0a0a0 !important;
+    margin-inline: 6px !important;
+  }
+  & .urlbarView-url,
+  & .urlbarView-action {
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: #a0a0a0 !important;
+  }
+
+  /* Hover: a faint gray. Selected: solid accent with white text. */
+  & .urlbarView-row:hover:not([selected]) {
+    background-color: rgba(0, 0, 0, 0.04) !important;
+  }
+  /* Arc has no "..." menu on rows. */
+  & .urlbarView-row-buttons {
+    display: none !important;
+  }
+  & .urlbarView-row-inner {
+    padding-inline-end: 9px !important;
+  }
+
+  /* "Switch to Tab": gray words, then an arrow in a faint rounded square (white when selected). */
+  & .urlbarView-row:is([type="switchtab"], [type="remotetab"]) .urlbarView-action:last-child {
+    opacity: 1 !important;
+    scale: 1 !important;
+    margin-right: 36px !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: #a0a0a0 !important;
+    position: relative !important;
+    &::before,
+    &::after {
+      content: "" !important;
+      position: absolute !important;
+      top: 50% !important;
+      translate: 0 -50% !important;
+      right: -36px !important;
+      width: 24px !important;
+      height: 24px !important;
+      pointer-events: none;
+    }
+    &::before {
+      border-radius: 5px !important;
+      background-color: rgba(0, 0, 0, 0.06) !important;
+    }
+    &::after {
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8.6 3.9a.75.75 0 0 1 1.06 0l3.57 3.57a.75.75 0 0 1 0 1.06l-3.57 3.57a.75.75 0 1 1-1.06-1.06l2.29-2.29H3.5a.75.75 0 0 1 0-1.5h7.39L8.6 4.96a.75.75 0 0 1 0-1.06z'/%3E%3C/svg%3E") !important;
+      mask-size: 16px !important;
+      mask-position: center !important;
+      mask-repeat: no-repeat !important;
+      background-color: #5c5c5c !important;
+    }
+  }
+  & .urlbarView-row[selected]:is([type="switchtab"], [type="remotetab"]) .urlbarView-action:last-child {
+    color: #fff !important;
+    font-weight: 600 !important;
+    &::before {
+      background-color: #fff !important;
+    }
+    &::after {
+      background-color: color-mix(in srgb, var(--arc-cmd-accent) 62%, #8c8c8c) !important;
+    }
+  }
+
+  & .urlbarView-row[selected] {
+    /* Arc tints the row with the space color at mid strength, not the full color. */
+    background-color: color-mix(in srgb, var(--arc-cmd-accent) 62%, #8c8c8c) !important;
+    & .urlbarView-title {
+      font-weight: 600 !important;
+    }
+    & .urlbarView-title,
+    & .urlbarView-title-separator::before,
+    & .urlbarView-url,
+    & .urlbarView-action {
+      color: #fff !important;
+    }
+  }
+}
+
+/* The info button (added by arc-command-bar.uc.js) stays hidden outside the command bar. */
+#arc-cmd-info {
+  display: none;
+  order: 10;
+  margin-inline-start: auto;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0.5px 1.5px rgba(0, 0, 0, 0.18);
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: default;
+  &:hover {
+    background: #fafafa;
+  }
+  & > image {
+    width: 14px;
+    height: 14px;
+    list-style-image: url("chrome://global/skin/icons/info.svg");
+    -moz-context-properties: fill;
+    fill: #7e7e7e;
+  }
+}

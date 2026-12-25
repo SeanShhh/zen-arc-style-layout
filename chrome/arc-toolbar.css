@@ -1,0 +1,395 @@
+/* ───────────── Arc toolbar, measured from real Arc windows (Dec 2026) ─────────────
+   All numbers are in points, measured from Retina captures of Arc at 1728×1084
+   Applies to the top-toolbar layout only.
+   Sidebar open  = normal Zen.   Sidebar closed = Zen compact mode ([zen-compact-mode]). */
+
+:root:not([zen-single-toolbar]) {
+  --arc-frame: 10px;            /* card inset from window edges (right, bottom; top 9.5 open) */
+  --arc-frame-top: 9.5px;
+  --arc-toolbar-h: 32.5px;      /* toolbar height, not counting the 1pt line */
+  --arc-card-radius: 6px;
+  --arc-btn-pitch: 37px;        /* centre-to-centre of sidebar/back/forward/reload */
+  --arc-btn-first: 20.8px;      /* first button centre from card's left edge */
+  --arc-right-pitch: 36px;      /* centre-to-centre of right-hand icons */
+  --arc-right-last: 21px;       /* last icon centre from card's right edge */
+  --arc-link-gap: 7.6px;        /* link icon to domain text */
+
+  /* Toolbar colours follow the page (set by arc-page-color.uc.js); white by default. */
+  --arc-toolbar-bg: #ffffff;
+  /* Measured from Arc on google.com (light) and YouTube/Gmail (dark), Dec 2026. */
+  --arc-icon: light-dark(#585858, rgba(255, 255, 255, 0.77));
+  --arc-icon-disabled: light-dark(#b8b8b8, rgba(255, 255, 255, 0.31));
+  --arc-url-text: light-dark(#4c4c4c, rgba(255, 255, 255, 0.87));
+  --arc-line: light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.055));
+}
+
+/* ── Frame and card ── */
+:root:not([zen-single-toolbar]) {
+  & #zen-appcontent-navbar-wrapper {
+    margin: var(--arc-frame-top) var(--arc-frame) 0 0 !important;
+    height: var(--arc-toolbar-h) !important;   /* + 1pt bottom line = Arc's 33.5 */
+    min-height: 0 !important;
+    background: var(--arc-toolbar-bg) !important;
+    border-radius: var(--arc-card-radius) var(--arc-card-radius) 0 0 !important;
+    border-bottom: 1px solid var(--arc-line) !important;
+    box-shadow: none !important;
+    overflow: visible;
+    color-scheme: var(--arc-toolbar-scheme, light);
+    transition: background-color 120ms linear;
+  }
+  & #zen-appcontent-navbar-container,
+  & #nav-bar {
+    height: var(--arc-toolbar-h) !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    position: relative;
+  }
+  & #zen-tabbox-wrapper {
+    margin: 0 var(--arc-frame) var(--arc-frame) 0 !important;
+  }
+  & #tabbrowser-tabpanels > .browserSidebarContainer {
+    border-radius: 0 0 var(--arc-card-radius) var(--arc-card-radius) !important;
+  }
+}
+
+/* Sidebar closed: card inset 10pt on all four sides, traffic lights hidden. */
+:root[zen-compact-mode="true"]:not([zen-single-toolbar]) {
+  & #zen-appcontent-navbar-wrapper {
+    margin: var(--arc-frame) var(--arc-frame) 0 var(--arc-frame) !important;
+  }
+  & #zen-tabbox-wrapper {
+    margin: 0 var(--arc-frame) var(--arc-frame) var(--arc-frame) !important;
+  }
+  & #nav-bar .titlebar-buttonbox-container {
+    visibility: hidden !important;
+    width: 0 !important;
+    margin: 0 !important;
+  }
+}
+
+/* Sidebar open: traffic lights and sidebar button sit 3pt lower, centred on the toolbar like Arc. */
+:root:not([zen-single-toolbar]):not([zen-compact-mode="true"]) #zen-sidebar-top-buttons {
+  padding-top: 4.6px !important;
+}
+
+/* ── Left buttons: sidebar (when closed), back, forward, reload on a 37pt pitch ── */
+:root:not([zen-single-toolbar]) #nav-bar {
+  & :is(#zen-sidebar-top-buttons, #zen-sidebar-top-buttons-customization-target) {
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: 0 !important;
+    height: var(--arc-toolbar-h) !important;
+    min-height: 0 !important;
+  }
+  & #nav-bar-customization-target {
+    padding-inline-start: calc(var(--arc-btn-first) - var(--arc-btn-pitch) / 2) !important;
+    padding-inline-end: 0 !important;
+    gap: 0 !important;
+  }
+  & { padding-inline-end: calc(var(--arc-right-last) - var(--arc-right-pitch) / 2) !important; }
+  & :is(.unified-extensions-item, #PanelUI-button) { margin: 0 !important; }
+  & :is(#zen-toggle-compact-mode, #back-button, #forward-button, #reload-button, #stop-button) {
+    width: var(--arc-btn-pitch) !important;
+    min-width: var(--arc-btn-pitch) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    justify-content: center !important;
+    fill: var(--arc-icon) !important;
+    color: var(--arc-icon) !important;
+    &[disabled] {
+      fill: var(--arc-icon-disabled) !important;
+      opacity: 1 !important;
+      & > .toolbarbutton-icon { opacity: 1 !important; }
+    }
+  }
+  /* Right-hand icons (extensions, menu) on a 36pt pitch */
+  & :is(.webextension-browser-action, #PanelUI-menu-button, #unified-extensions-button) {
+    width: var(--arc-right-pitch) !important;
+    min-width: var(--arc-right-pitch) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    justify-content: center !important;
+    fill: var(--arc-icon) !important;
+    color: var(--arc-icon) !important;
+  }
+}
+
+/* ── URL: domain centred on the card, link icon just left of it, no box until clicked ── */
+:root:not([zen-single-toolbar]) #nav-bar #urlbar-container {
+  position: absolute !important;
+  inset: 0 !important;
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  height: var(--arc-toolbar-h) !important;
+  min-height: 0 !important;
+  align-items: flex-start !important;
+  pointer-events: none;
+  z-index: 0;
+  /* Zen paints a gray rounded placeholder here while the command bar is open; stretched over
+     the whole toolbar that turned the toolbar gray. Arc's toolbar doesn't change. */
+  background: none !important;
+  border-radius: 0 !important;
+}
+:root:not([zen-single-toolbar]) #nav-bar #urlbar-container:has(#urlbar[open][zen-floating-urlbar="true"]) {
+  background: none !important;
+  margin: 0 !important;
+  max-height: none !important;
+  height: var(--arc-toolbar-h) !important;
+}
+/* Also while focused but closed (blank tab, or after Esc): Arc never shows a box in the toolbar. */
+:root:not([zen-single-toolbar]) #nav-bar #urlbar:not([breakout-extend]) {
+  --urlbar-min-height: var(--arc-toolbar-h) !important;
+  --urlbar-height: var(--arc-toolbar-h) !important;
+  height: var(--arc-toolbar-h) !important;
+  min-height: 0 !important;
+  top: 0 !important;
+  width: 100% !important;
+  & .urlbar-background {
+    display: none !important;
+  }
+  & .urlbar-input-container {
+    height: var(--arc-toolbar-h) !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    position: relative;
+    & > * { pointer-events: auto; }
+  }
+  & .urlbar-input-box {
+    flex: 0 1 auto !important;
+    width: auto !important;
+    margin: 0 !important;
+    /* balances the link icon so the TEXT (not text + icon) is centred, as in Arc */
+    padding-inline-end: calc(13px + var(--arc-link-gap)) !important;
+  }
+  & #urlbar-input {
+    field-sizing: content !important;
+    min-width: 0 !important;
+    max-width: 50vw;
+    color: var(--arc-url-text) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    text-align: center !important;
+  }
+  & #zen-copy-url-button {
+    margin: 0 var(--arc-link-gap) 0 0 !important;
+    padding: 0 !important;
+    width: 13px !important;
+    min-width: 13px !important;
+    fill: var(--arc-icon) !important;
+    color: var(--arc-icon) !important;
+  }
+  /* Page-settings (site info) icon: third from the right, like Arc's sliders button */
+  & #identity-box {
+    position: absolute !important;
+    inset-inline-end: calc(var(--arc-right-last) + 2 * var(--arc-right-pitch) - 12px);
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0 !important;
+    fill: var(--arc-icon) !important;
+    color: var(--arc-icon) !important;
+  }
+}
+/* Arc: hovering the domain shows a soft rounded pill behind it (it's a button that opens the command bar). */
+:root:not([zen-single-toolbar]) #nav-bar #urlbar:not([breakout-extend]) #urlbar-input {
+  padding: 3px 8px !important;
+  border-radius: 6px !important;
+  &:hover:not(:placeholder-shown) {
+    background-color: color-mix(in srgb, var(--arc-url-text) 9%, transparent) !important;
+  }
+}
+/* Focused but the command bar isn't open yet (first open after launch, or after Esc on a blank tab):
+   Arc never shows a text field in the toolbar, so no caret and no placeholder. Typing still opens the bar. */
+:root:not([zen-single-toolbar]) #nav-bar #urlbar[focused]:not([breakout-extend]) #urlbar-input {
+  caret-color: transparent !important;
+  &::placeholder { color: transparent !important; }
+}
+/* Command bar open: Arc keeps the link icon + domain in the toolbar. Zen moves the URL field out,
+   so arc-command-bar.uc.js drops in this look-alike, laid out like the idle URL above. */
+#arc-url-ghost {
+  display: none;
+  :root:not([zen-single-toolbar]) &[shown] {
+    display: flex;
+    position: absolute;
+    inset: 0;
+    height: var(--arc-toolbar-h);
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    /* fallback before the real URL was measured: text centred, icon hanging to its left */
+    padding-inline-end: calc(13px + var(--arc-link-gap));
+  }
+  & .arc-url-ghost-text {
+    position: relative;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 3px 8px;
+    color: var(--arc-url-text);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  & .arc-url-ghost-icon {
+    position: absolute;
+    right: calc(100% + var(--arc-link-gap) - 8px);
+    width: 13px;
+    height: 13px;
+    /* Zen's own link icon (the copy-URL button's) */
+    list-style-image: url("chrome://browser/skin/zen-icons/link.svg");
+    -moz-context-properties: fill, fill-opacity;
+    fill: var(--arc-icon);
+    fill-opacity: 0.8;
+  }
+  /* Measured: the text and icon go exactly where the closed URL's are (arc-command-bar.uc.js). */
+  &[measured] {
+    padding: 0 !important;
+    & .arc-url-ghost-text {
+      position: absolute;
+      left: 50%;
+      top: var(--ghost-top);
+      translate: calc(-50% + var(--ghost-dx)) 0;
+    }
+    & .arc-url-ghost-icon {
+      right: auto;
+    }
+  }
+}
+/* Clicked / typing: full URL in a normal box (Zen's own styling). */
+:root:not([zen-single-toolbar]) #nav-bar #urlbar:is([breakout-extend], [focused]) {
+  pointer-events: auto;
+}
+
+/* Sidebar width: Arc's card starts 164pt from the window's left edge. Zen's minimum is 169. */
+:root:not([zen-single-toolbar]):not([zen-compact-mode="true"]) #navigator-toolbox {
+  min-width: 164px !important;
+}
+
+/* Force Arc's sidebar width (Zen's inline width would otherwise win). Drag-resizing is disabled by this. */
+:root:not([zen-single-toolbar]):not([zen-compact-mode="true"]) #navigator-toolbox {
+  width: 164px !important;
+  --zen-sidebar-width: 164px !important;
+}
+
+/* With the URL laid over the whole toolbar, push everything after reload to the right edge. */
+:root:not([zen-single-toolbar]) #nav-bar-customization-target {
+  & > toolbarspring, & > #vertical-spacer { display: none !important; }
+  & > #stop-reload-button { margin-inline-end: auto !important; }
+}
+
+/* Sidebar closed: the sidebar button joins back/forward/reload on the same 37pt pitch, first centre 20.8pt into the card. */
+:root[zen-compact-mode="true"]:not([zen-single-toolbar]) #nav-bar > #zen-sidebar-top-buttons {
+  margin-inline-start: calc(var(--arc-btn-first) - var(--arc-btn-pitch) / 2) !important;
+}
+:root[zen-compact-mode="true"]:not([zen-single-toolbar]) #nav-bar #nav-bar-customization-target {
+  padding-inline-start: 0 !important;
+}
+
+/* Sidebar closed, hovering the left edge: Arc's floating sidebar runs the full window height
+   (over the toolbar, 6pt from the window edges), shows the traffic lights at its top, and keeps
+   the open sidebar's width and row positions. */
+:root[zen-compact-mode="true"]:not([zen-single-toolbar]):not([customizing]) #navigator-toolbox:not([animate="true"]) {
+  --arc-peek-inset: 6px;
+  margin-top: 0 !important;
+  top: var(--arc-peek-inset) !important;
+  bottom: var(--arc-peek-inset) !important;
+  height: auto !important;
+  left: calc(var(--arc-peek-inset) - var(--zen-compact-float)) !important;
+  width: auto !important;
+  padding-top: 0 !important;
+  --zen-sidebar-width: calc(164px - var(--arc-peek-inset)) !important;
+  & #titlebar {
+    min-width: 0 !important;
+    width: var(--zen-sidebar-width) !important;
+    padding-top: calc(42px - var(--arc-peek-inset)) !important;
+  }
+  z-index: 20 !important;
+  & .zen-toolbar-background {
+    border-radius: 8px !important;
+  }
+}
+:root[zen-compact-mode="true"]:not([zen-single-toolbar]):has(#navigator-toolbox:is([zen-has-hover], [zen-user-show], [has-popup-menu], [flash-popup], [movingtab], [zen-compact-mode-active])) #nav-bar .titlebar-buttonbox-container {
+  visibility: visible !important;
+  position: fixed !important;
+  left: calc(var(--arc-peek-inset, 6px) + 8px) !important;
+  top: 13.3px !important;
+  width: 70px !important;
+  max-height: none !important;
+  z-index: 21 !important;
+  & .titlebar-buttonbox { opacity: 1 !important; }
+}
+
+/* Arc keeps a hidden sidebar hidden on a blank new tab. Zen pins it open there ([zen-has-empty-tab]); undo that. */
+:root[zen-compact-mode="true"]:not([zen-single-toolbar]) #navigator-toolbox[zen-has-empty-tab]:not([zen-has-hover], [zen-user-show], [has-popup-menu], [flash-popup], [movingtab], [zen-compact-mode-active], [animate="true"]) {
+  translate: var(--zen-compact-hidden-translate) !important;
+  & #titlebar { visibility: hidden !important; }
+}
+/* Zen treats a blank tab as "sidebar shown" and turns transitions off there, so the peek would vanish at once.
+   Use Arc's 75ms peek-out. [arc-settling] (set by JS/arc-sidebar-motion.uc.js for two frames after Cmd+S)
+   keeps this off while Zen swaps the sidebar to its hidden position, or it would slide a second time. */
+:root[zen-compact-mode="true"]:not([zen-single-toolbar]) #navigator-toolbox[zen-has-empty-tab]:not([zen-has-hover], [zen-user-show], [has-popup-menu], [flash-popup], [movingtab], [zen-compact-mode-active], [animate="true"], [arc-settling]) {
+  transition: translate 75ms cubic-bezier(0, 0, 0.7, 0.85), visibility 75ms !important;
+  & #titlebar { transition: visibility 75ms !important; }
+}
+:root[zen-compact-mode="true"][zen-renaming-tab="true"]:not([zen-single-toolbar]) #navigator-toolbox[zen-has-empty-tab] {
+  translate: none !important;
+  & #titlebar { visibility: visible !important; }
+}
+
+/* Sidebar motion, measured from Arc screen recordings (2026-12-19).
+   Hover peek in: 110ms ease-out. Peek out: 75ms, nearly linear. Zen's own: 250ms spring in, 150ms ease out.
+   The Cmd+S show/hide timing lives in JS/arc-sidebar-motion.uc.js.
+   No !important here: Zen sets an inline `transition: none` when a Cmd+S animation ends, and that must
+   win, or the hidden sidebar slides a second time. #main-window gives these rules priority over Zen's own. */
+#main-window[zen-compact-mode="true"]:not([zen-single-toolbar]):not([customizing]) #navigator-toolbox:not([animate="true"]) {
+  transition: translate 75ms cubic-bezier(0, 0, 0.7, 0.85), visibility 75ms;
+  &:not([zen-has-hover], [zen-user-show], [has-popup-menu], [flash-popup], [movingtab], [zen-compact-mode-active]) #titlebar {
+    transition: visibility 75ms;
+  }
+  &:is([zen-has-hover], [zen-user-show], [has-popup-menu], [flash-popup], [movingtab], [zen-compact-mode-active]) {
+    transition: translate 110ms cubic-bezier(0.4, 0.9, 0.75, 1);
+  }
+}
+
+/* During the Cmd+S animation Zen has already switched to compact mode, so keep the open sidebar's
+   Arc width and its 42pt top gap (where the traffic lights and sidebar button were) until it ends. */
+:root[zen-compact-mode="true"]:not([zen-single-toolbar]) #navigator-toolbox[animate="true"] {
+  width: 164px !important;
+  min-width: 164px !important;
+  --zen-sidebar-width: 164px !important;
+  & #titlebar { translate: 0 42px; }
+  /* Zen's floating-sidebar panel (9pt wider, with a shadow) isn't part of the open sidebar; it would pop off at the end. */
+  & .zen-toolbar-background { display: none !important; }
+}
+/* ...and the card sits right against the sliding sidebar, as when it is open (the hidden-sidebar 10pt left inset
+   is reached at the end of the slide instead; see cardInset in the script). */
+:root[zen-compact-mode="true"]:not([zen-single-toolbar]):has(#navigator-toolbox[animate="true"]) :is(#zen-appcontent-navbar-wrapper, #zen-tabbox-wrapper) {
+  margin-left: 0 !important;
+}
+
+/* Blank tab: the toolbar continues Zen's blank page like Arc's toolbar continues a page. That page's tint
+   belongs to the card and depends on the theme, so instead of guessing a colour the card runs up behind a
+   transparent toolbar (a blank tab has nothing to hide there). Verified: toolbar and page both (233,222,239). */
+:root[zen-has-empty-tab="true"]:not([zen-single-toolbar]) {
+  & #zen-appcontent-navbar-wrapper {
+    --arc-toolbar-bg: transparent !important;
+    position: relative;
+    z-index: 2;
+  }
+  & #zen-tabbox-wrapper {
+    margin-top: calc(-1 * (var(--arc-toolbar-h) + 1px)) !important;
+  }
+  & #tabbrowser-tabpanels > .browserSidebarContainer {
+    border-radius: var(--arc-card-radius) !important;
+  }
+}
+
+/* Full screen: Arc drops the frame and the rounded card. Toolbar edge to edge, page fills the screen,
+   the peeked sidebar floats 6pt from the top-left (measured from an Arc full-screen capture, 2026-12-19). */
+:root[sizemode="fullscreen"]:not([zen-single-toolbar]) {
+  --arc-frame: 0px;
+  --arc-frame-top: 0px;
+  --arc-card-radius: 0px;
+}

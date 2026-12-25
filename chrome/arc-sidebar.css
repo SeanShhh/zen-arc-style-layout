@@ -1,0 +1,119 @@
+/* ───────────── Arc sidebar contents, measured from real Arc windows (2026-12-19) ─────────────
+   Points, from Retina captures of Arc and Zen at 1728×1084, sidebar 164pt wide.
+   CSS only.
+   Zen's sidebar is already built like Arc's; this file only moves it the last few points. */
+
+:root[zen-sidebar-expanded="true"] #navigator-toolbox {
+  /* Arc: 12pt corners on tiles, rows and the selected tab (Zen: 14). */
+  --border-radius-medium: 12px;
+
+  /* ── Tab rows: 36pt pill on a 41pt pitch (Zen: 40), 14pt medium labels (Zen: 13.75 regular) ── */
+  & #tabbrowser-tabs {
+    --tab-margin-block: 2.5px;
+    --tab-block-margin: 2.5px;
+    font-size: 14px !important;
+  }
+  & .tabbrowser-tab:not([zen-essential="true"]) {
+    & .tab-background {
+      margin-block: 2.5px !important;
+    }
+    /* Icon centre 26pt and label start 44pt from the window edge (Zen: 25.3 / 43.3). */
+    & .tab-content {
+      padding-inline-start: 8.7px !important;
+    }
+    & .tab-label {
+      font-weight: 500 !important;
+    }
+    /* Arc cuts long names with "…" at 146pt; Zen fades them out at 150. */
+    & .tab-label-container {
+      mask-image: none !important;
+      margin-inline-end: 0 !important;
+      overflow: hidden !important;
+    }
+    & .tab-label {
+      display: block !important;
+      max-width: 100% !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      white-space: nowrap !important;
+    }
+  }
+  /* Selected tab: Arc's pill is 80% white (Zen: 74%). */
+  & .tabbrowser-tab,
+  & #tabs-newtab-button {
+    --tab-background-color-selected: light-dark(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.13)) !important;
+  }
+
+  /* ── Favourites (Essentials): 45pt tall tiles, 8pt apart across and 10pt down (Zen: 46, 8, 8) ── */
+  & #zen-essentials {
+    --tab-min-height: 45px;
+  }
+  & .zen-essentials-container {
+    row-gap: 6px !important;
+  }
+
+  /* ── Space name: 16pt from the edge, 3pt lower under the tiles ── */
+  & .zen-current-workspace-indicator {
+    padding-inline-start: 16px !important;
+    margin-top: 3px !important;
+  }
+
+  /* ── Line between pinned and open tabs: hairline, 18pt from each side, 15% black (Zen: 1pt, 15pt, 10%) ── */
+  & .pinned-tabs-container-separator {
+    --zen-pinned-separator-color: light-dark(rgba(0, 0, 0, 0.15), rgba(255, 255, 255, 0.14));
+    padding-inline: 12px !important;
+    & toolbarseparator {
+      height: 0.5px !important;
+      margin-inline: 0 !important;
+    }
+    & toolbarbutton {
+      background-size: 100% 0.5px !important;
+    }
+  }
+
+  /* ── "+ New Tab" row: same row size as a tab (Zen already dims it like Arc) ── */
+  & #tabs-newtab-button {
+    margin-block: 2.5px !important;
+    padding-inline-start: 8.7px !important;
+    font-weight: 500 !important;
+    /* Arc's plus is as gray as the words. */
+    &:not([in-urlbar="true"]) .toolbarbutton-icon {
+      opacity: 0.6 !important;
+    }
+  }
+
+  /* ── Close button on a hovered row: Arc's X is 2pt thick and 14pt long (Zen: 1.5 / 15) ── */
+  & .tabbrowser-tab > .tab-stack > .tab-content > .tab-close-button {
+    --zen-tab-button-line-length: 14px;
+    &::before,
+    &::after {
+      height: 2px !important;
+    }
+  }
+
+  /* ── Bottom row: sits 2.5pt higher. Space dots 11.5pt apart with 16.5pt around the current one
+        (Zen: 17pt apart); current dot 50% black (Zen: 40%). ── */
+  & #zen-sidebar-foot-buttons {
+    margin-bottom: 2.5px !important;
+  }
+  /* Library icon centre 23pt from the left, plus 24pt from the right (Zen: 21 / 21). */
+  & #zen-library-button {
+    margin-inline-start: 2px !important;
+  }
+  & #zen-create-new-button {
+    margin-inline-end: 3px !important;
+  }
+  & #zen-workspaces-button {
+    gap: 0 !important;
+    & > toolbarbutton {
+      width: 11.5px !important;
+      min-width: 0 !important;
+      &[active="true"] {
+        width: 21.5px !important;
+        & .zen-workspace-icon[no-icon="true"] {
+          background: light-dark(rgba(0, 0, 0, 0.5), rgba(255, 255, 255, 0.6)) !important;
+        }
+      }
+    }
+  }
+}

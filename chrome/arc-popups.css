@@ -1,0 +1,25 @@
+/* ───────────── Arc-style popups (2026-12-19) ───────────── */
+
+/* Tab name card on hover: Arc shows a small rounded card tinted with the space colour
+   (12pt text, ~10pt corners, soft shadow). Zen shows the plain gray system tooltip. */
+#tabbrowser-tab-tooltip {
+  appearance: none !important;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 6px 10px 12px !important;   /* room for the shadow */
+  color: light-dark(#1d1d1f, #f2f2f2) !important;
+  & > .tooltip-label,
+  & > description,
+  & > label {
+    display: block;
+    margin: 0 !important;
+    padding: 7px 14px !important;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--zen-primary-color, #888) 10%, light-dark(#f7f7f7, #2b2b2d));
+    box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 4px 12px rgba(0, 0, 0, 0.16);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.35;
+    max-width: 320px;
+  }
+}
